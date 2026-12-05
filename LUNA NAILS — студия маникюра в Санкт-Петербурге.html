@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LUNA NAILS — студия маникюра в Санкт-Петербурге</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Manrope:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--bg:#F5EFEA;--card:#EBE2D8;--ink:#221A16;--mute:#7D6E66;--line:#DCD1C6;--deep:#1C1512;--gold:#B89A6A;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C1512;--card:#2A201B;--ink:#F5EFEA;--mute:#B3A398;--line:#3A2E28;--deep:#120D0B}}
+:root[data-theme="dark"]{--bg:#1C1512;--card:#2A201B;--ink:#F5EFEA;--mute:#B3A398;--line:#3A2E28;--deep:#120D0B}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px));height:auto}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-weight:300;margin:0;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(14px)}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300}
+.serif em{font-style:italic;font-weight:300}
+.mute{color:var(--mute)}
+.eyebrow{font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute);font-weight:400}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav a{font-size:13px;letter-spacing:.08em;color:var(--mute);transition:color .3s}.nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;font-size:13px;letter-spacing:.1em;font-weight:400;padding:15px 30px;border-radius:999px;transition:all .35s;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+.btn:hover{opacity:.82}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:var(--bg);opacity:1}
+.btn.sm{padding:10px 22px;font-size:12px}
+.row{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center;padding:28px 0;border-top:1px solid var(--line);cursor:pointer;transition:padding .35s}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row:hover{padding-left:12px}
+.row h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(24px,3vw,32px);margin:0;line-height:1.1}
+.price{font-size:15px;font-weight:400;letter-spacing:.04em;white-space:nowrap}
+.arch{border:1px solid var(--line);border-radius:999px 999px 0 0;overflow:hidden;background:var(--card)}
+.card{background:var(--card);border:1px solid var(--line)}
+.card svg{display:block;width:100%;height:auto;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover svg{transform:scale(1.04)}
+.chip{border:1px solid var(--line);padding:16px 18px;text-align:left;background:transparent;color:var(--ink);cursor:pointer;transition:all .3s;font:inherit}
+.chip small{display:block;color:var(--mute);margin-top:4px;font-size:12px}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.chip.on small{color:var(--bg);opacity:.7}
+.field{width:100%;background:transparent;border:0;border-bottom:1px solid var(--mute);padding:12px 0;font:inherit;font-size:16px;color:var(--ink);outline:none;transition:border-color .3s}
+.field:focus{border-color:var(--ink)}.field.err,.chips.err{border-color:#B5503C}
+.field::placeholder{color:var(--mute);opacity:.7}
+.err-t{color:#B5503C;font-size:12px;min-height:16px;margin-top:6px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity 1s,transform 1s}.reveal.in{opacity:1;transform:none}
+#modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(28,21,18,.6);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .5s}
+#modal.show{opacity:1;pointer-events:auto}
+#modal .box{background:var(--bg);border:1px solid var(--line);max-width:420px;width:100%;padding:48px 32px;text-align:center;transform:translateY(24px) scale(.97);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+#modal.show .box{transform:none}
+.tick{stroke-dasharray:60;stroke-dashoffset:60}.show .tick{animation:d .9s .3s forwards}
+@keyframes d{to{stroke-dashoffset:0}}
+@keyframes pulse{0%{r:6;opacity:.8}100%{r:22;opacity:0}}
+.mapwrap{border:1px solid #3A2E28;border-radius:24px;overflow:hidden;aspect-ratio:4/3;background:#140E0B}.mapwrap iframe{display:block;width:100%;height:100%;border:0;filter:grayscale(.3) contrast(.95)}
+#menu{display:none}#menu.open{display:flex}
+.burger span{display:block;width:24px;height:1px;background:var(--ink);transition:transform .35s}
+.burger.open span:first-child{transform:translateY(4px) rotate(45deg)}.burger.open span:last-child{transform:translateY(-4px) rotate(-45deg)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="max-w-6xl mx-auto px-6 h-[72px] flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <span class="serif text-xl tracking-[.28em]">LUNA NAILS</span>
+    </a>
+    <nav class="nav hidden md:flex gap-10"><a href="#services">Услуги</a><a href="#gallery">Атмосфера</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a></nav>
+    <a href="#booking" class="btn sm hidden md:inline-flex">Записаться</a>
+    <button id="burger" class="burger md:hidden flex flex-col gap-[7px] p-2" aria-label="Меню"><span></span><span></span></button>
+  </div>
+  <div id="menu" class="nav md:hidden flex-col gap-5 px-6 pb-6 pt-2"><a href="#services">Услуги</a><a href="#gallery">Атмосфера</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a></div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="max-w-6xl mx-auto px-6 pt-16 md:pt-24 pb-24 grid md:grid-cols-12 gap-14 items-center">
+  <div class="md:col-span-7 reveal">
+    <p class="eyebrow mb-8">Санкт-Петербург · Невский пр., 88</p>
+    <h1 class="serif text-[13vw] md:text-8xl tracking-[.12em] leading-none mb-8">LUNA NAILS</h1>
+    <p class="serif text-3xl md:text-4xl leading-snug max-w-lg mb-12">Эстетичный маникюр и уход в центре <em>Петербурга</em></p>
+    <div class="flex flex-wrap gap-4">
+      <a href="#booking" class="btn">Записаться онлайн</a>
+      <a href="#services" class="btn ghost">Смотреть прайс</a>
+    </div>
+  </div>
+  <div class="md:col-span-5 reveal">
+    <div class="arch max-w-sm mx-auto">
+      <svg viewBox="0 0 400 520" fill="none" stroke="#B89A6A" stroke-width="1">
+        <rect width="400" height="520" fill="#EBE2D8" stroke="none"/>
+        <path d="M40 520V210a160 160 0 0 1 320 0v310"/><path d="M80 520V215a120 120 0 0 1 240 0v305"/><path d="M120 520V220a80 80 0 0 1 160 0v300"/><path d="M160 520V225a40 40 0 0 1 80 0v295"/>
+        <circle cx="200" cy="150" r="46" fill="#F5EFEA" stroke="#B89A6A"/>
+        <path d="M214 108a46 46 0 1 0 0 84a36 46 0 0 1 0-84z" fill="#221A16" stroke="none" opacity=".9"/>
+        <g stroke="#7D6E66" opacity=".7"><circle cx="90" cy="430" r="14"/><circle cx="150" cy="430" r="14" fill="#7D6E66" fill-opacity=".25"/><circle cx="210" cy="430" r="14" fill="#7D6E66" fill-opacity=".6"/><circle cx="270" cy="430" r="14" fill="#7D6E66" fill-opacity=".25"/><circle cx="330" cy="430" r="14"/></g>
+        <path d="M0 470h400M0 478h400" opacity=".5"/><path d="M200 20v90M200 190v240" opacity=".35"/>
+        <circle cx="200" cy="300" r="4" fill="#B89A6A"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="max-w-4xl mx-auto px-6 py-24">
+  <div class="reveal">
+    <p class="eyebrow mb-5">Прайс</p>
+    <h2 class="serif text-5xl md:text-6xl mb-14">Услуги и <em>цены</em></h2>
+    <div id="menuList"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="max-w-6xl mx-auto px-6 py-24">
+  <div class="reveal">
+    <p class="eyebrow mb-5">Работы / Атмосфера</p>
+    <h2 class="serif text-5xl md:text-6xl mb-14">Тихие <em>детали</em></h2>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <figure class="reveal"><div class="card group overflow-hidden aspect-[4/5]">
+      <img src="photo1.jpg" alt="Нюд и архитектура" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></div>
+      <figcaption class="mt-4 serif text-2xl">Нюд и архитектура</figcaption></figure>
+    <figure class="reveal"><div class="card group overflow-hidden aspect-[4/5]">
+      <img src="photo2.jpg" alt="Японский глянец" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></div>
+      <figcaption class="mt-4 serif text-2xl">Японский глянец</figcaption></figure>
+    <figure class="reveal"><div class="card group overflow-hidden aspect-[4/5]">
+      <img src="photo3.jpg" alt="Уют в сердце города" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></div>
+      <figcaption class="mt-4 serif text-2xl">Уют в сердце города</figcaption></figure>
+    <figure class="reveal"><div class="card group overflow-hidden aspect-[4/5]">
+      <img src="photo4.jpg" alt="Стерильность и забота" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></div>
+      <figcaption class="mt-4 serif text-2xl">Стерильность и забота</figcaption></figure>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking" class="max-w-3xl mx-auto px-6 py-24">
+  <div class="reveal">
+    <p class="eyebrow mb-5">Онлайн-запись</p>
+    <h2 class="serif text-5xl md:text-6xl mb-12">Выберите <em>время для себя</em></h2>
+    <form id="form" novalidate class="space-y-10">
+      <div><p class="eyebrow mb-4">Услуга</p><div id="chips" class="chips grid sm:grid-cols-2 gap-3"></div><p class="err-t" id="eS"></p></div>
+      <div class="grid sm:grid-cols-2 gap-10">
+        <div><label class="eyebrow">Ваше имя</label><input id="name" class="field" placeholder="Анна" autocomplete="name"><p class="err-t" id="eN"></p></div>
+        <div><label class="eyebrow">Телефон</label><input id="phone" class="field" placeholder="+7 (___) ___-__-__" inputmode="tel" autocomplete="tel"><p class="err-t" id="eP"></p></div>
+      </div>
+      <button class="btn" type="submit">Записаться</button>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts" style="background:var(--deep);color:#F5EFEA">
+  <div class="max-w-6xl mx-auto px-6 py-24 grid md:grid-cols-2 gap-16 items-center">
+    <div class="reveal">
+      <p class="eyebrow mb-5" style="color:#B3A398">Контакты</p>
+      <h2 class="serif text-5xl md:text-6xl mb-10">Ждём вас <em>в гости</em></h2>
+      <div class="space-y-6 mb-10" style="color:#E4D9CE">
+        <p>Санкт-Петербург, Невский пр., 88<br><span style="color:#B3A398">5 минут от м. Маяковская</span></p>
+        <p>Ежедневно, 10:00 – 21:00</p>
+        <p><a href="tel:+78120000000" class="serif text-3xl" style="border-bottom:1px solid #B89A6A">+7 (812) 000-00-00</a></p>
+      </div>
+      <a href="https://t.me" target="_blank" rel="noopener" class="btn" style="background:#F5EFEA;color:#1C1512;border-color:#F5EFEA">Написать в Telegram</a>
+    </div>
+    <div class="reveal">
+      <div class="w-full h-72 sm:h-80 rounded-2xl overflow-hidden border border-white/15 relative">
+  <iframe 
+    src="https://yandex.ru/map-widget/v1/?ll=30.351810%2C59.932468&z=16&pt=30.351810%2C59.932468%2Cpm2rdm" 
+    title="Карта: Санкт-Петербург, Невский проспект, 88"
+    width="100%" 
+    height="100%" 
+    frameborder="0" 
+    allowfullscreen="true" 
+    style="display: block; filter: grayscale(0.25) contrast(0.95);">
+  </iframe>
+</div>
+      <a href="https://yandex.ru/maps/?pt=30.351810,59.932468&z=16&l=map" target="_blank" rel="noopener" class="inline-block mt-4 text-xs tracking-widest" style="color:#B3A398;border-bottom:1px solid #3A2E28">Открыть в Яндекс.Картах →</a>
+    </div>
+  </div>
+  <div class="max-w-6xl mx-auto px-6 py-8 flex flex-wrap justify-between gap-3 text-xs" style="border-top:1px solid #3A2E28;color:#B3A398">
+    <span class="serif text-base tracking-[.28em]" style="color:#F5EFEA">LUNA NAILS</span><span>© 2026 · Санкт-Петербург</span>
+  </div>
+</section>
+</main>
+
+<div id="modal" role="dialog" aria-modal="true">
+  <div class="box">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#B89A6A" stroke-width="1" class="mx-auto mb-8"><circle cx="32" cy="32" r="30"/><path class="tick" d="M19 33l9 9 17-20"/></svg>
+    <h3 class="serif text-4xl mb-3">Спасибо, мы свяжемся с&nbsp;вами!</h3>
+    <p class="mute mb-8 text-sm" id="mText"></p>
+    <button class="btn ghost sm" id="mClose">Закрыть</button>
+  </div>
+</div>
+
+<script>
+const S=[
+ {n:'Маникюр с покрытием гель-лак',p:'2 400 ₽',d:'Бережная обработка, выравнивание и стойкое покрытие в оттенке по вашему вкусу.'},
+ {n:'Японский эко-маникюр',p:'2 100 ₽',d:'Натуральные масла и воск без агрессивных процедур — здоровье и естественный блеск.'},
+ {n:'Смарт-педикюр с покрытием',p:'3 200 ₽',d:'Аппаратная обработка стоп, уход за кожей и аккуратное покрытие.'},
+ {n:'Наращивание / дизайн',p:'от 500 ₽',d:'Коррекция формы, минималистичный дизайн, фольга и тонкие линии.'}
+];
+let sel=null;const $=id=>document.getElementById(id);
+$('menuList').innerHTML=S.map((s,i)=>`<div class="row" data-i="${i}"><div><h3>${s.n}</h3><p class="mute text-sm mt-2 max-w-md">${s.d}</p></div><div class="flex items-center gap-6"><span class="price">${s.p}</span><button type="button" class="btn ghost sm" data-i="${i}">Выбрать</button></div></div>`).join('');
+$('chips').innerHTML=S.map((s,i)=>`<button type="button" class="chip" data-i="${i}">${s.n}<small>${s.p}</small></button>`).join('');
+function pick(i,go){sel=i;document.querySelectorAll('.chip').forEach((c,k)=>c.classList.toggle('on',k===i));$('eS').textContent='';$('chips').classList.remove('err');if(go)$('booking').scrollIntoView({behavior:'smooth'})}
+$('menuList').addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(r)pick(+r.dataset.i,true)});
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c)pick(+c.dataset.i,false)});
+// phone mask
+const ph=$('phone');
+function mask(){let d=ph.value.replace(/\D/g,'');if(d[0]==='7'||d[0]==='8')d=d.slice(1);d=d.slice(0,10);
+ let o='+7';if(d.length)o+=' ('+d.slice(0,3);if(d.length>=3)o+=')';if(d.length>3)o+=' '+d.slice(3,6);if(d.length>6)o+='-'+d.slice(6,8);if(d.length>8)o+='-'+d.slice(8,10);ph.value=d.length?o:''}
+ph.addEventListener('input',mask);ph.addEventListener('focus',()=>{if(!ph.value)ph.value='+7 ('});ph.addEventListener('blur',()=>{if(ph.value==='+7 (')ph.value=''});
+// submit
+$('form').addEventListener('submit',e=>{e.preventDefault();let ok=true;
+ const nm=$('name').value.trim(),dg=ph.value.replace(/\D/g,'');
+ const f=(el,er,bad,msg)=>{el.classList.toggle('err',bad);$(er).textContent=bad?msg:'';if(bad)ok=false};
+ f($('chips'),'eS',sel===null,'Выберите услугу');f($('name'),'eN',nm.length<2,'Введите ваше имя');f(ph,'eP',dg.length<11,'Введите номер полностью');
+ if(!ok)return;
+ $('mText').textContent=S[sel].n+' · '+nm;$('modal').classList.add('show');$('form').reset();sel=null;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'))});
+const close=()=>$('modal').classList.remove('show');
+$('mClose').onclick=close;$('modal').onclick=e=>{if(e.target.id==='modal')close()};document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+// mobile menu
+$('burger').onclick=()=>{$('burger').classList.toggle('open');$('menu').classList.toggle('open')};
+$('menu').onclick=e=>{if(e.target.tagName==='A'){$('burger').classList.remove('open');$('menu').classList.remove('open')}};
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// базовая защита от случайного копирования
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(e.key==='F12'||((e.ctrlKey||e.metaKey)&&(k==='u'||k==='s')))e.preventDefault()});
+</script>
+</body>
+</html>
